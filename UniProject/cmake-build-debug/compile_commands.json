@@ -1,0 +1,68 @@
+[
+{
+  "directory": "/home/mlazg/UniProject/cmake-build-debug",
+  "command": "/usr/bin/cc   -g -std=gnu11 -fdiagnostics-color=always -O2 -g -Wall -Wextra -I/usr/local/include -include rte_config.h -march=native -mrtm -o CMakeFiles/UniProject.dir/main.c.o -c /home/mlazg/UniProject/main.c",
+  "file": "/home/mlazg/UniProject/main.c",
+  "output": "CMakeFiles/UniProject.dir/main.c.o"
+},
+{
+  "directory": "/home/mlazg/UniProject/cmake-build-debug",
+  "command": "/usr/bin/cc   -g -std=gnu11 -fdiagnostics-color=always -O2 -g -Wall -Wextra -I/usr/local/include -include rte_config.h -march=native -mrtm -o CMakeFiles/UniProject.dir/env.c.o -c /home/mlazg/UniProject/env.c",
+  "file": "/home/mlazg/UniProject/env.c",
+  "output": "CMakeFiles/UniProject.dir/env.c.o"
+},
+{
+  "directory": "/home/mlazg/UniProject/cmake-build-debug",
+  "command": "/usr/bin/cc   -g -std=gnu11 -fdiagnostics-color=always -O2 -g -Wall -Wextra -I/usr/local/include -include rte_config.h -march=native -mrtm -o CMakeFiles/UniProject.dir/port.c.o -c /home/mlazg/UniProject/port.c",
+  "file": "/home/mlazg/UniProject/port.c",
+  "output": "CMakeFiles/UniProject.dir/port.c.o"
+},
+{
+  "directory": "/home/mlazg/UniProject/cmake-build-debug",
+  "command": "/usr/bin/cc   -g -std=gnu11 -fdiagnostics-color=always -O2 -g -Wall -Wextra -I/usr/local/include -include rte_config.h -march=native -mrtm -o CMakeFiles/UniProject.dir/app.c.o -c /home/mlazg/UniProject/app.c",
+  "file": "/home/mlazg/UniProject/app.c",
+  "output": "CMakeFiles/UniProject.dir/app.c.o"
+},
+{
+  "directory": "/home/mlazg/UniProject/cmake-build-debug",
+  "command": "/usr/bin/cc   -g -std=gnu11 -fdiagnostics-color=always -O2 -g -Wall -Wextra -I/usr/local/include -include rte_config.h -march=native -mrtm -o CMakeFiles/UniProject.dir/mapping.c.o -c /home/mlazg/UniProject/mapping.c",
+  "file": "/home/mlazg/UniProject/mapping.c",
+  "output": "CMakeFiles/UniProject.dir/mapping.c.o"
+},
+{
+  "directory": "/home/mlazg/UniProject/cmake-build-debug",
+  "command": "/usr/bin/cc   -g -std=gnu11 -fdiagnostics-color=always -O2 -g -Wall -Wextra -I/usr/local/include -include rte_config.h -march=native -mrtm -o CMakeFiles/UniProject.dir/stats.c.o -c /home/mlazg/UniProject/stats.c",
+  "file": "/home/mlazg/UniProject/stats.c",
+  "output": "CMakeFiles/UniProject.dir/stats.c.o"
+},
+{
+  "directory": "/home/mlazg/UniProject/cmake-build-debug",
+  "command": "/usr/bin/cc   -g -std=gnu11 -fdiagnostics-color=always -O2 -g -Wall -Wextra -I/usr/local/include -include rte_config.h -march=native -mrtm -o CMakeFiles/UniProject.dir/forward.c.o -c /home/mlazg/UniProject/forward.c",
+  "file": "/home/mlazg/UniProject/forward.c",
+  "output": "CMakeFiles/UniProject.dir/forward.c.o"
+},
+{
+  "directory": "/home/mlazg/UniProject/cmake-build-debug",
+  "command": "/usr/bin/cc   -g -std=gnu11 -fdiagnostics-color=always -O2 -g -Wall -Wextra -I/usr/local/include -include rte_config.h -march=native -mrtm -o CMakeFiles/UniProject.dir/worker.c.o -c /home/mlazg/UniProject/worker.c",
+  "file": "/home/mlazg/UniProject/worker.c",
+  "output": "CMakeFiles/UniProject.dir/worker.c.o"
+},
+{
+  "directory": "/home/mlazg/UniProject/cmake-build-debug",
+  "command": "/usr/bin/cc   -g -std=gnu11 -fdiagnostics-color=always -O2 -g -Wall -Wextra -I/usr/local/include -include rte_config.h -march=native -mrtm -o CMakeFiles/UniProject.dir/gen.c.o -c /home/mlazg/UniProject/gen.c",
+  "file": "/home/mlazg/UniProject/gen.c",
+  "output": "CMakeFiles/UniProject.dir/gen.c.o"
+},
+{
+  "directory": "/home/mlazg/UniProject/cmake-build-debug",
+  "command": "/usr/bin/cc   -g -std=gnu11 -fdiagnostics-color=always -O2 -g -Wall -Wextra -I/usr/local/include -include rte_config.h -march=native -mrtm -o CMakeFiles/UniProject.dir/latency.c.o -c /home/mlazg/UniProject/latency.c",
+  "file": "/home/mlazg/UniProject/latency.c",
+  "output": "CMakeFiles/UniProject.dir/latency.c.o"
+},
+{
+  "directory": "/home/mlazg/UniProject/cmake-build-debug",
+  "command": "/usr/bin/cc   -g -std=gnu11 -fdiagnostics-color=always -O2 -g -Wall -Wextra -I/usr/local/include -include rte_config.h -march=native -mrtm -o CMakeFiles/UniProject.dir/sink.c.o -c /home/mlazg/UniProject/sink.c",
+  "file": "/home/mlazg/UniProject/sink.c",
+  "output": "CMakeFiles/UniProject.dir/sink.c.o"
+}
+]
