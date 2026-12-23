@@ -14,6 +14,7 @@
 #include "mapping.h"
 #include "stats.h"
 #include "worker.h"
+#include "cpu.h"
 
 #define US_PER_S          1000000    /*is the number of microseconds in a second*/
 #define BURST_TX_DRAIN_US 100        /* flush TX buffers about every 100 us */
@@ -108,6 +109,8 @@ static void worker_main_loop(void){
 int worker_launch(void *arg)
 {
     (void)arg;                        /* DPDK requires this parameter; unused */
+    cpu_lcore_start();
     worker_main_loop();
+    cpu_lcore_stop();
     return 0;
 }

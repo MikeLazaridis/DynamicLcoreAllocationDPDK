@@ -12,6 +12,7 @@
 #include "gen.h"
 #include "latency.h"
 #include "app.h"
+#include "cpu.h"
 
 static uint16_t sink_port;
 static volatile uint64_t received;
@@ -29,9 +30,8 @@ uint64_t sink_received(void)
 int sink_main_loop(void *arg)
 {
     (void)arg;
-
     struct rte_mbuf *bufs[MAX_PKT_BURST];
-
+    cpu_lcore_start();
     while (!force_quit) {
         uint16_t nb = rte_eth_rx_burst(sink_port, 0, bufs, MAX_PKT_BURST);
         if (nb == 0)
@@ -57,6 +57,7 @@ int sink_main_loop(void *arg)
             rte_pktmbuf_free(m);
         }
     }
+    cpu_lcore_stop();
     return 0;
 }
 

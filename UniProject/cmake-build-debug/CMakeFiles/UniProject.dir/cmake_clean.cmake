@@ -1,6 +1,8 @@
 file(REMOVE_RECURSE
   "CMakeFiles/UniProject.dir/app.c.o"
   "CMakeFiles/UniProject.dir/app.c.o.d"
+  "CMakeFiles/UniProject.dir/cpu.c.o"
+  "CMakeFiles/UniProject.dir/cpu.c.o.d"
   "CMakeFiles/UniProject.dir/env.c.o"
   "CMakeFiles/UniProject.dir/env.c.o.d"
   "CMakeFiles/UniProject.dir/forward.c.o"

@@ -20,6 +20,7 @@ add_executable(UniProject
         gen.c
         latency.c
         sink.c
+        cpu.c
 )
 
 target_include_directories(UniProject PRIVATE ${DPDK_INCLUDE_DIRS})

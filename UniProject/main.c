@@ -16,6 +16,7 @@
 #include "mapping.h"
 #include "port.h"
 #include "worker.h"
+#include "cpu.h"
 
 int main(int argc, char **argv) {
     uint16_t portid;          /* set by RTE_ETH_FOREACH_DEV */
@@ -32,9 +33,16 @@ int main(int argc, char **argv) {
 
     //Mode switch. DPDK stops reading the command line at the -- and leaves the rest to you, so you'd run it as ... -- --latency
     int latency_mode = 0;
-    for (int i = 0; i < argc; i++)
+    uint64_t rate = 1000000;                       /* default: 1M packets/s */
+    uint64_t duration = 60;                        /* seconds; 0 = until Ctrl-C */
+    for (int i = 0; i < argc; i++) {
         if (strcmp(argv[i], "--latency") == 0)
             latency_mode = 1;
+        else if (strcmp(argv[i], "--rate") == 0 && i + 1 < argc)
+            rate = strtoull(argv[i + 1], NULL, 10);
+        else if (strcmp(argv[i], "--duration") == 0 && i + 1 < argc)
+            duration = strtoull(argv[i + 1], NULL, 10);
+    }
 
     //Show the lcores
     env_print_lcores();
@@ -81,7 +89,9 @@ int main(int argc, char **argv) {
 
         latency_init();
         sink_init(1);
-        gen_init(pool, 0, 1000000);
+        gen_init(pool, 0, rate);
+        gen_set_duration(duration);
+        printf("Generator rate       : %" PRIu64 " pkt/s\n", rate);
 
         mapping_clear();
         mapping_assign(fwd_lcore, 0);
@@ -105,6 +115,7 @@ int main(int argc, char **argv) {
                (int64_t)(gen_sent() - sink_received()));
         printf("Throughput           : %.0f pkt/s\n", sink_received() / seconds);
         latency_report();
+        cpu_report();
     }
 
     //Clean up

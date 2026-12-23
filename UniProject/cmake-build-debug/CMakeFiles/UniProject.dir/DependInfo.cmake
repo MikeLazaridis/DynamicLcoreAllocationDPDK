@@ -9,6 +9,7 @@ set(CMAKE_DEPENDS_LANGUAGES
 # The set of dependency files which are needed:
 set(CMAKE_DEPENDS_DEPENDENCY_FILES
   "/home/mlazg/UniProject/app.c" "CMakeFiles/UniProject.dir/app.c.o" "gcc" "CMakeFiles/UniProject.dir/app.c.o.d"
+  "/home/mlazg/UniProject/cpu.c" "CMakeFiles/UniProject.dir/cpu.c.o" "gcc" "CMakeFiles/UniProject.dir/cpu.c.o.d"
   "/home/mlazg/UniProject/env.c" "CMakeFiles/UniProject.dir/env.c.o" "gcc" "CMakeFiles/UniProject.dir/env.c.o.d"
   "/home/mlazg/UniProject/forward.c" "CMakeFiles/UniProject.dir/forward.c.o" "gcc" "CMakeFiles/UniProject.dir/forward.c.o.d"
   "/home/mlazg/UniProject/gen.c" "CMakeFiles/UniProject.dir/gen.c.o" "gcc" "CMakeFiles/UniProject.dir/gen.c.o.d"

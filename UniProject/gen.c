@@ -6,8 +6,11 @@
 #include <rte_ethdev.h>
 #include <rte_ether.h>
 #include <rte_mbuf.h>
+#include <unistd.h>
+#include <rte_pause.h>
 #include "gen.h"
 #include "app.h"
+#include "cpu.h"
 
 
 static struct rte_mempool *gen_pool;
@@ -15,6 +18,12 @@ static uint16_t gen_port;
 static uint64_t gen_pps;
 static volatile uint64_t pkts_sent;
 static volatile uint64_t pkts_refused;
+static uint64_t gen_seconds;
+
+void gen_set_duration(uint64_t seconds)
+{
+  gen_seconds = seconds;
+}
 
 uint64_t gen_sent(void){return pkts_sent;}
 uint64_t gen_refused(void){return pkts_refused;}
@@ -29,14 +38,29 @@ int gen_main_loop(void *arg){
   (void)arg;
   struct rte_mbuf *bufs[MAX_PKT_BURST];
   const uint64_t hz = rte_get_tsc_hz();
-  const uint64_t interval = hz / gen_pps;       /* cycles between two packets */
+  const uint64_t end = gen_seconds ? rte_rdtsc() + gen_seconds * hz : 0;
+  const uint64_t interval = gen_pps ? hz / gen_pps : 0;
   uint64_t next = rte_rdtsc();            /* when the next packet is due */
 
   struct rte_ether_addr dst = {{0x02, 0x00, 0x00, 0x00, 0x00, 0x01}};
   struct rte_ether_addr src = {{0x02, 0x00, 0x00, 0x00, 0x00, 0x02}};
 
+  cpu_lcore_start();
+  if (gen_pps == 0) {                 /* idle test: send nothing */
+    while (!force_quit) {
+      rte_pause();                    /* spin instead of sleeping */
+      if (end && rte_rdtsc() >= end)
+        force_quit = true;
+    }
+    cpu_lcore_stop();
+    return 0;
+  }
   while (!force_quit) {
     uint64_t now = rte_rdtsc();
+    if (end && now >= end) {
+      force_quit = true;                   /* time is up: same as Ctrl-C */
+      break;
+    }
     if (now < next)
       continue;                            /* not time yet: keep waiting */
 
@@ -70,6 +94,7 @@ int gen_main_loop(void *arg){
 
     next += (uint64_t)n * interval;
   }
+  cpu_lcore_stop();
   return 0;
 }
 

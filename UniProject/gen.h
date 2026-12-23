@@ -20,5 +20,6 @@ int gen_main_loop(void *arg);
 
 uint64_t gen_sent(void);         /* packets the ring accepted */
 uint64_t gen_refused(void);      /* packets the ring turned away */
+void gen_set_duration(uint64_t seconds);   /* 0 = run until Ctrl-C */
 
 #endif //GEN_H

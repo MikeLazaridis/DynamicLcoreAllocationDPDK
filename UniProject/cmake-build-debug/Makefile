@@ -153,6 +153,30 @@ app.c.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/UniProject.dir/build.make CMakeFiles/UniProject.dir/app.c.s
 .PHONY : app.c.s
 
+cpu.o: cpu.c.o
+.PHONY : cpu.o
+
+# target to build an object file
+cpu.c.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/UniProject.dir/build.make CMakeFiles/UniProject.dir/cpu.c.o
+.PHONY : cpu.c.o
+
+cpu.i: cpu.c.i
+.PHONY : cpu.i
+
+# target to preprocess a source file
+cpu.c.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/UniProject.dir/build.make CMakeFiles/UniProject.dir/cpu.c.i
+.PHONY : cpu.c.i
+
+cpu.s: cpu.c.s
+.PHONY : cpu.s
+
+# target to generate assembly for a file
+cpu.c.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/UniProject.dir/build.make CMakeFiles/UniProject.dir/cpu.c.s
+.PHONY : cpu.c.s
+
 env.o: env.c.o
 .PHONY : env.o
 
@@ -405,6 +429,9 @@ help:
 	@echo "... app.o"
 	@echo "... app.i"
 	@echo "... app.s"
+	@echo "... cpu.o"
+	@echo "... cpu.i"
+	@echo "... cpu.s"
 	@echo "... env.o"
 	@echo "... env.i"
 	@echo "... env.s"

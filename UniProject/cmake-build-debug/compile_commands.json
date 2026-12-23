@@ -64,5 +64,11 @@
   "command": "/usr/bin/cc   -g -std=gnu11 -fdiagnostics-color=always -O2 -g -Wall -Wextra -I/usr/local/include -include rte_config.h -march=native -mrtm -o CMakeFiles/UniProject.dir/sink.c.o -c /home/mlazg/UniProject/sink.c",
   "file": "/home/mlazg/UniProject/sink.c",
   "output": "CMakeFiles/UniProject.dir/sink.c.o"
+},
+{
+  "directory": "/home/mlazg/UniProject/cmake-build-debug",
+  "command": "/usr/bin/cc   -g -std=gnu11 -fdiagnostics-color=always -O2 -g -Wall -Wextra -I/usr/local/include -include rte_config.h -march=native -mrtm -o CMakeFiles/UniProject.dir/cpu.c.o -c /home/mlazg/UniProject/cpu.c",
+  "file": "/home/mlazg/UniProject/cpu.c",
+  "output": "CMakeFiles/UniProject.dir/cpu.c.o"
 }
 ]
